@@ -1,0 +1,5 @@
+<settings>
+    <setting propertyKey="@Properties.todoistToken" title="@Strings.todoistToken">
+        <settingConfig type="alphaNumeric" />
+    </setting>
+</settings>

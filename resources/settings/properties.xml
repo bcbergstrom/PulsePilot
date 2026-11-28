@@ -1,0 +1,3 @@
+<properties>
+    <property id="todoistToken" type="string"></property>
+</properties>
