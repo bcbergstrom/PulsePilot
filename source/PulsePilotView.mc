@@ -14,7 +14,11 @@ class PulsePilotView extends WatchUi.View {
     }
 
     function onUpdate(dc as Dc) as Void {
+        Palette.clear(dc);
         var valueLabel = findDrawableById("bodyBatteryValue") as WatchUi.Text;
+        (findDrawableById("bodyBatteryTitle") as WatchUi.Text).setColor(Palette.SAGE);
+        (findDrawableById("menuPrompt") as WatchUi.Text).setColor(Palette.MUTED);
+        valueLabel.setColor(Palette.CREAM);
         var battery = readBodyBattery();
         if (battery == null) {
             valueLabel.setText(WatchUi.loadResource(Rez.Strings.bodyBatteryUnavailable) as String);

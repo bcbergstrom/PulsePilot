@@ -4,9 +4,7 @@
     <string id="bodyBatteryTitle">Body Battery</string>
     <string id="bodyBatteryUnavailable">Unavailable</string>
 
-    <string id="prompt">Click the menu button</string>
+    <string id="prompt">Hold UP for menu</string>
 
-    <string id="menu_label_1">Pomodoro</string>
-    <string id="menu_label_2">Todoist</string>
     <string id="todoistToken">Todoist personal API token</string>
 </strings>

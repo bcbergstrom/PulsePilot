@@ -53,14 +53,16 @@ class PomodoroView extends WatchUi.View {
     }
 
     function onUpdate(dc as Dc) as Void {
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
-        dc.clear();
+        Palette.clear(dc);
         var center = dc.getWidth() / 2;
         var middle = dc.getHeight() / 2;
         var align = Graphics.TEXT_JUSTIFY_CENTER;
+        dc.setColor(_isBreak ? Palette.SAGE : Palette.CLAY, Graphics.COLOR_TRANSPARENT);
         dc.drawText(center, middle - 82, Graphics.FONT_MEDIUM, _isBreak ? "Break" : "Focus", align);
+        dc.setColor(Palette.CREAM, Graphics.COLOR_TRANSPARENT);
         dc.drawText(center, middle - 40, Graphics.FONT_LARGE,
             (_remaining / 60).format("%02d") + ":" + (_remaining % 60).format("%02d"), align);
+        dc.setColor(Palette.MUTED, Graphics.COLOR_TRANSPARENT);
         var task = _task;
         if (task != null) {
             var label = Graphics.fitTextToArea(task, Graphics.FONT_SMALL, dc.getWidth() - 90, 58, true);

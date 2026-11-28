@@ -57,13 +57,13 @@ class TodoistView extends WatchUi.View {
             _status = "Could not load tasks";
         } else {
             var tasks = response["results"] as Array;
-            var menu = new WatchUi.Menu2({:title => "Todoist"});
+            var menu = new WatchUi.CustomMenu(80, Palette.BACKGROUND, {});
             var hasTasks = false;
             for (var index = 0; index < tasks.size(); index++) {
                 var task = tasks[index];
                 if (task instanceof Dictionary && task["content"] instanceof String) {
                     var title = task["content"] as String;
-                    menu.addItem(new WatchUi.MenuItem(title, null, title, null));
+                    menu.addItem(new PaletteMenuItem(title, title, Palette.SAGE));
                     hasTasks = true;
                 }
             }
@@ -77,8 +77,8 @@ class TodoistView extends WatchUi.View {
     }
 
     function onUpdate(dc as Dc) as Void {
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
-        dc.clear();
+        Palette.clear(dc);
+        dc.setColor(Palette.SAGE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2, Graphics.FONT_SMALL, _status,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
